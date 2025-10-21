@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 set -e
 
 if [ -z "$TARGET_HOST" ]; then
@@ -18,4 +18,4 @@ fi
 
 echo "Environment OK: forwarding ${LISTEN_PORT} -> ${TARGET_HOST}:${TARGET_PORT}"
 
-exec "$@"
+exec socat TCP-LISTEN:${LISTEN_PORT},fork,reuseaddr TCP:${TARGET_HOST}:${TARGET_PORT}

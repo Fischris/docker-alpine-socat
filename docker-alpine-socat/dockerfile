@@ -1,14 +1,13 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache socat bash
+RUN apk add --no-cache socat
 
-# Default-Werte leer lassen → erzwingt Prüfung im Script
+# default empty → error in script
 ENV TARGET_HOST=""
 ENV TARGET_PORT=""
 ENV LISTEN_PORT=""
 
-COPY test-entrypoint.sh /test-entrypoint.sh
-RUN chmod +x /test-entrypoint.sh
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
-ENTRYPOINT ["/test-entrypoint.sh"]
-CMD ["socat", "TCP-LISTEN:${LISTEN_PORT},fork,reuseaddr", "TCP:${TARGET_HOST}:${TARGET_PORT}"]
+ENTRYPOINT ["/entrypoint.sh"]
