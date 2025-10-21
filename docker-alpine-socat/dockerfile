@@ -1,0 +1,14 @@
+FROM alpine:3.20
+
+RUN apk add --no-cache socat bash
+
+# Default-Werte leer lassen → erzwingt Prüfung im Script
+ENV TARGET_HOST=""
+ENV TARGET_PORT=""
+ENV LISTEN_PORT=""
+
+COPY test-entrypoint.sh /test-entrypoint.sh
+RUN chmod +x /test-entrypoint.sh
+
+ENTRYPOINT ["/test-entrypoint.sh"]
+CMD ["socat", "TCP-LISTEN:${LISTEN_PORT},fork,reuseaddr", "TCP:${TARGET_HOST}:${TARGET_PORT}"]
